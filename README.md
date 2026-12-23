@@ -66,4 +66,6 @@ It has already earned its keep: it caught Lord Howe Island, where the clocks mov
 
 [Asif Alam](https://asifalam.dev), lead engineer in Beirut. It came out of writing [The cron job that said it succeeded](https://asifalam.dev/writing/supabase-cron-jobs-in-production), about scheduled jobs in production.
 
+The long version, with the time zone names that give the wrong answer: [Nine in the morning, all year](https://asifalam.dev/writing/pg-cron-time-zones-and-daylight-saving).
+
 MIT

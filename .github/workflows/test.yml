@@ -1,0 +1,20 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: node:22-bookworm
+    env: { PGHOST: localhost, PGUSER: postgres, PGPASSWORD: postgres }
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm test
+      - name: Postgres with pg_cron
+        run: |
+          apt-get update -q
+          apt-get install -qy postgresql-15 postgresql-15-cron
+          echo "shared_preload_libraries = 'pg_cron'" >> /etc/postgresql/15/main/postgresql.conf
+          service postgresql start
+          su postgres -c "env -u PGHOST psql -c \"alter user postgres password 'postgres'\""
+      - run: npm run test:postgres

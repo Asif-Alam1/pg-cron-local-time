@@ -1,0 +1,17 @@
+{
+  "name": "pg-cron-local-time",
+  "version": "1.0.0",
+  "description": "Turn a local time into a pg_cron schedule that stays at that time when the clocks change",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "bin": "cli.js",
+  "files": ["index.js", "index.d.ts", "cli.js"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/unit.test.js", "test:postgres": "node test/postgres.js" },
+  "keywords": ["pg_cron", "postgres", "supabase", "cron", "timezone", "dst"],
+  "author": "Asif Alam (https://asifalam.dev)",
+  "homepage": "https://asifalam.dev/pg-cron-generator",
+  "repository": "github:Asif-Alam1/pg-cron-local-time",
+  "license": "MIT"
+}

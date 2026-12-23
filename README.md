@@ -1,6 +1,6 @@
 # pg-cron-local-time
 
-pg_cron keeps time in GMT. Schedule a job for nine in the morning in Beirut and it runs at nine in winter, then at ten from the day the clocks change.
+pg_cron keeps time in GMT unless the server is told otherwise. Schedule a job for nine in the morning in Beirut and it runs at nine in winter, then at ten from the day the clocks change.
 
 This writes a schedule that stays at nine.
 
@@ -18,6 +18,12 @@ $$);
 Nine in Beirut is 7:00 GMT in winter and 6:00 in summer. The job wakes at both, and the `where` lets it work only when the clock in Beirut says nine. Where the clocks never change, you get one plain schedule and no `where`.
 
 Prefer a page to a terminal? [asifalam.dev/pg-cron-generator](https://asifalam.dev/pg-cron-generator) does the same thing and shows the next five runs.
+
+## Do you need this?
+
+Maybe not. Since version 1.5, pg_cron has a `cron.timezone` setting. If you can edit `postgresql.conf` and every job on the server belongs to one time zone, set it, restart Postgres and write your schedules in local time.
+
+This is for the other cases: a hosted database where you can't change that setting, or jobs that belong to different time zones. It assumes `cron.timezone` is still GMT, the default. Run `show cron.timezone;` to check.
 
 ## Options
 
@@ -49,7 +55,6 @@ Install it with `npm install github:Asif-Alam1/pg-cron-local-time`. No dependenc
 - A job set inside the hour that is skipped in spring misses that day, and one inside the hour that repeats in autumn can run twice. Pick a time outside it, or make the job safe to run twice.
 - `cron.job_run_details` says `succeeded` for a run the `where` stopped. The SQL finished; it had nothing to do.
 - The offsets come from the time zone rules for the year ahead. If a country changes its rules, generate the schedule again.
-- It assumes `cron.timezone` is GMT, which is the default.
 
 ## How it is tested
 
